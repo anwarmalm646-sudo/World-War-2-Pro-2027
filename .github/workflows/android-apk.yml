@@ -1,1 +1,28 @@
 
+name: Build WORLD WAR 2 PRO 2027 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: barichello/godot-ci:4.2.2
+        with:
+          args: --headless --verbose --export-debug "Android" build/World-War-2-Pro-2027.apk
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WORLD-WAR-2-PRO-2027-APK
+          path: build/World-War-2-Pro-2027.apk
+          
